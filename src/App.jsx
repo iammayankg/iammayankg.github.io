@@ -34,7 +34,7 @@ function App() {
         <div className="content">
           <Box display="flex" justifyContent="center" alignItems="stretch">
             <div>
-              <p>email: iamanugly@duck.com</p>
+              <p>email: iammayankg@gmail.com</p>
             </div>
           </Box>
         </div>
