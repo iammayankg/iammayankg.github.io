@@ -1,9 +1,11 @@
-import React from "react";
+import React, { Suspense, lazy } from "react";
 import ReactDOM from "react-dom/client";
 import "./index.css";
 import App from "./App";
 // import Resume from "./routes/Resume";
-import Bookshelf from "./routes/Bookshelf";
+// Lazy-loaded so its legacy base.css is split into its own chunk and
+// doesn't leak onto the home page.
+const Bookshelf = lazy(() => import("./routes/Bookshelf"));
 import reportWebVitals from "./reportWebVitals";
 import { createBrowserRouter, RouterProvider } from "react-router-dom";
 
@@ -18,7 +20,11 @@ const router = createBrowserRouter([
   // },
   {
     path: "/bookshelf",
-    element: <Bookshelf />,
+    element: (
+      <Suspense fallback={null}>
+        <Bookshelf />
+      </Suspense>
+    ),
   },
 ]);
 
